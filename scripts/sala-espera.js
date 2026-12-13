@@ -64,8 +64,9 @@ function painel() {
 }
 
 function desenharPainel() {
-  const atores = game.actors.filter(a => a.isOwner && a.type === 'character');
-  const lista = atores.length
+  // No hook 'setup' os atores podem ainda não existir: texto já aparece, lista vem no 'ready'.
+  const atores = game.actors?.filter(a => a.isOwner && a.type === 'character') ?? null;
+  const lista = atores === null ? '' : atores.length
     ? atores.map(a => `<button type="button" data-actor="${a.id}">
         <img src="${a.prototypeToken?.texture?.src || a.img}" alt=""><span>${foundry.utils.escapeHTML(a.name)}</span></button>`).join('')
     : '<p class="vazio">Nenhum personagem seu neste mundo.</p>';
@@ -238,7 +239,7 @@ export function registerSalaEsperaHooks() {
   Hooks.once('setup', () => {
     if (!ativa()) return;
     document.body.classList.add('mmr-sala-espera');
-    painel();
+    desenharPainel();
   });
   Hooks.once('ready', aplicar);
 }

@@ -6,6 +6,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ---
 
+## [0.15.1] — 2026-12-13
+### Corrigido
+- Sala de espera: título e mensagem já aparecem no início do carregamento (antes ficava só a caixa vazia até o mundo terminar de carregar).
+
 ## [0.15.0] — 2026-12-13
 ### Adicionado
 - Sala de espera: vídeo de fundo em loop, sem som (setting `sala-espera-video`, padrão `assets/sala-espera/fundo.mp4`), com a mensagem numa caixa escura translúcida por cima.
