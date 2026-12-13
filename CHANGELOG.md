@@ -6,6 +6,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ---
 
+## [0.14.7] — 2026-12-13
+### Alterado
+- Sala de espera: aviso "Clique em qualquer lugar." sem emoji.
+
 ## [0.14.6] — 2026-12-13
 ### Alterado
 - Sala de espera: texto "Por favor, aguarde enquanto escuta um jazz suave."

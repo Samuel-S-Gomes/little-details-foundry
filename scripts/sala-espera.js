@@ -61,7 +61,7 @@ function desenharPainel() {
       <h1>Sala de espera</h1>
       <p>O Mestre está preparando sua sessão.</p>
       <p>Por favor, aguarde enquanto escuta um jazz suave.</p>
-      <p class="aviso-som">🔊 Clique em qualquer lugar.</p>
+      <p class="aviso-som">Clique em qualquer lugar.</p>
       <div class="lista">${lista}</div>
     </div>`;
 }
