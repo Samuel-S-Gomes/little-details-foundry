@@ -51,6 +51,7 @@ function desenharPainel() {
   painel().innerHTML = `<div class="caixa">
       <h1>Sala de espera</h1>
       <p>O Mestre está preparando a mesa. Enquanto isso, você pode consultar sua ficha.</p>
+      <p class="aviso-som">🔊 Clique em qualquer lugar para ouvir a música.</p>
       <div class="lista">${lista}</div>
     </div>`;
 }
@@ -75,13 +76,31 @@ async function ligarMusica() {
   desligarSom();
   if (!src) return;
   tocando = src;
-  await game.audio.unlock; // navegador só toca após o 1º clique/tecla
-  if (tocando !== src || !ativa()) return;
-  musica = await foundry.audio.AudioHelper.play({ src, volume, loop: true, channel: 'interface' }, false);
+  // <audio> próprio (não o AudioContext do Foundry, que só destrava com gesto):
+  // tenta tocar já; se o navegador barrar o autoplay, toca no 1º clique/tecla
+  // em qualquer lugar e mostra o aviso no painel até lá.
+  musica = new Audio(src);
+  musica.loop = true;
+  musica.volume = volume;
+  try {
+    await musica.play();
+  } catch {
+    aguardarGesto();
+  }
+}
+
+function aguardarGesto() {
+  document.getElementById('mmr-sala-espera')?.classList.add('sem-som');
+  const tocar = () => {
+    for (const t of ['pointerdown', 'keydown']) document.removeEventListener(t, tocar, true);
+    document.getElementById('mmr-sala-espera')?.classList.remove('sem-som');
+    musica?.play().catch(() => {});
+  };
+  for (const t of ['pointerdown', 'keydown']) document.addEventListener(t, tocar, true);
 }
 
 function desligarSom() {
-  musica?.stop();
+  musica?.pause();
   musica = null;
   tocando = null;
 }

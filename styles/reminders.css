@@ -346,3 +346,5 @@ body.mmr-sala-espera #interface { visibility: hidden !important; }
    ficam só o painel, as fichas e as dicas de mouse. */
 body.mmr-sala-espera > *:not(#mmr-sala-espera):not(.sheet):not(#tooltip):not(.locked-tooltip):not(script):not(style):not(link),
 body.mmr-sala-espera [id^="calendaria-"] { display: none !important; }
+#mmr-sala-espera .aviso-som { display: none; color: #d9b56a; }
+#mmr-sala-espera.sem-som .aviso-som { display: block; }
