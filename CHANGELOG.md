@@ -6,9 +6,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ---
 
+## [0.14.6] — 2026-12-13
+### Alterado
+- Sala de espera: texto "Por favor, aguarde enquanto escuta um jazz suave."
+
 ## [0.14.5] — 2026-12-13
 ### Alterado
-- Sala de espera: textos do painel ("O Mestre está preparando sua sessão." / "Por favor, aguarde enquanto ouve um belo jazz." / "Clique em qualquer lugar.").
+- Sala de espera: textos do painel ("O Mestre está preparando sua sessão." / "Por favor, aguarde enquanto escuta um jazz suave." / "Clique em qualquer lugar.").
 
 ## [0.14.4] — 2026-12-13
 ### Alterado
