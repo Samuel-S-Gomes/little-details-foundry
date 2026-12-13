@@ -59,8 +59,9 @@ function desenharPainel() {
     : '<p class="vazio">Nenhum personagem seu neste mundo.</p>';
   painel().innerHTML = `<div class="caixa">
       <h1>Sala de espera</h1>
-      <p>O Mestre está preparando a mesa. Enquanto isso, você pode consultar sua ficha.</p>
-      <p class="aviso-som">🔊 Clique em qualquer lugar para ouvir a música.</p>
+      <p>O Mestre está preparando sua sessão.</p>
+      <p>Por favor, aguarde enquanto ouve um belo jazz.</p>
+      <p class="aviso-som">🔊 Clique em qualquer lugar.</p>
       <div class="lista">${lista}</div>
     </div>`;
 }
