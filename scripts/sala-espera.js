@@ -222,6 +222,13 @@ export function registerSalaEsperaHooks() {
     };
   });
 
+  // Antes do 1º desenho do mapa: já esconde a barra "Carregando <cena>" e o
+  // próprio mapa (a classe no <body> esconde tudo fora do painel, inclusive #loading).
+  Hooks.once('setup', () => {
+    if (!ativa()) return;
+    document.body.classList.add('mmr-sala-espera');
+    painel();
+  });
   Hooks.once('ready', aplicar);
 }
 
