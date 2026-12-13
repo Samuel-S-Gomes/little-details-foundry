@@ -6,6 +6,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ---
 
+## [0.14.4] — 2026-12-13
+### Alterado
+- Sala de espera: cartão do personagem mostra o token inteiro (sem recorte circular).
+
 ## [0.14.3] — 2026-12-13
 ### Corrigido
 - Sala de espera: aviso de "só leitura" não aparece mais duplicado (no máximo um a cada 3 s).

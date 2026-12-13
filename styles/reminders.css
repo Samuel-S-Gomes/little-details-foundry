@@ -340,7 +340,7 @@ body.mmr-sala-espera #interface { visibility: hidden !important; }
   background: rgba(255,255,255,.06); border: 1px solid #d9b56a55; border-radius: 8px; color: inherit;
 }
 #mmr-sala-espera .lista button:hover { background: rgba(217,181,106,.15); }
-#mmr-sala-espera .lista img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; border: none; }
+#mmr-sala-espera .lista img { width: 120px; height: 120px; object-fit: contain; border: none; }
 .mmr-so-leitura input:disabled, .mmr-so-leitura select:disabled, .mmr-so-leitura textarea:disabled { cursor: not-allowed; }
 /* Tudo o que outros módulos põem direto no <body> (HUD do Calendaria etc.) some;
    ficam só o painel, as fichas e as dicas de mouse. */

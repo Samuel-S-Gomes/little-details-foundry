@@ -55,7 +55,7 @@ function desenharPainel() {
   const atores = game.actors.filter(a => a.isOwner && a.type === 'character');
   const lista = atores.length
     ? atores.map(a => `<button type="button" data-actor="${a.id}">
-        <img src="${a.img}" alt=""><span>${foundry.utils.escapeHTML(a.name)}</span></button>`).join('')
+        <img src="${a.prototypeToken?.texture?.src || a.img}" alt=""><span>${foundry.utils.escapeHTML(a.name)}</span></button>`).join('')
     : '<p class="vazio">Nenhum personagem seu neste mundo.</p>';
   painel().innerHTML = `<div class="caixa">
       <h1>Sala de espera</h1>
