@@ -6,6 +6,11 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ---
 
+## [0.14.0] — 2026-12-13
+### Adicionado
+- **Sala de espera**: botão de ampulheta na barra de Tokens (Mestre). Ligada, jogadores não veem mapa nem interface; só um painel com os próprios personagens, ficha em modo leitura (campos desativados, sem rolar, arrastar ou menu). Toda criação/edição/exclusão de documento por jogador é barrada.
+- Música de espera em loop para o jogador (settings `sala-espera-musica`, com seletor de arquivo, e volume); as playlists do mundo ficam mudas para ele e voltam ao volume anterior ao sair.
+
 ## [0.13.2] — 2026-11-24
 - Ações de arma: o botão de TR rola para os alvos do ataque (ou tokens selecionados), nunca para o personagem de quem clicou.
 

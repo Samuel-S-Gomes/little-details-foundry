@@ -320,3 +320,25 @@
   40%  { transform: rotate(-10deg) scale(1.6); color: #fff; }
   100% { transform: rotate(-30deg) scale(1); }
 }
+
+/* ── Sala de espera (v0.14.0) ───────────────────────────────────────────── */
+body.mmr-sala-espera #board,
+body.mmr-sala-espera #interface { visibility: hidden !important; }
+#mmr-sala-espera {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, #1c1f26 0%, #0b0c10 100%);
+  color: #e8e2d4; font-family: var(--font-body, serif);
+}
+#mmr-sala-espera .caixa { max-width: 640px; text-align: center; padding: 2rem; }
+#mmr-sala-espera h1 { font-size: 2.4rem; border: none; margin-bottom: .5rem; color: #d9b56a; }
+#mmr-sala-espera p { opacity: .85; }
+#mmr-sala-espera .lista { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+#mmr-sala-espera .lista button {
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  width: 140px; height: auto; padding: .8rem; cursor: pointer;
+  background: rgba(255,255,255,.06); border: 1px solid #d9b56a55; border-radius: 8px; color: inherit;
+}
+#mmr-sala-espera .lista button:hover { background: rgba(217,181,106,.15); }
+#mmr-sala-espera .lista img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; border: none; }
+.mmr-so-leitura input:disabled, .mmr-so-leitura select:disabled, .mmr-so-leitura textarea:disabled { cursor: not-allowed; }

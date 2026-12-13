@@ -33,6 +33,7 @@ import {
 import { MODULOS_SETTING, registerModulosSoMestreHooks } from './modulos-so-mestre.js';
 import { registerExportarFichaHooks } from './exportar-ficha.js';
 import { registerAcoesArmaHooks } from './acoes-arma.js';
+import { SALA_SETTING, registerSalaEsperaHooks, registerSalaEsperaSettings, onSalaEsperaChange } from './sala-espera.js';
 
 // UUID do item do mundo que será monitorado
 const WATCHED_ITEM_UUID = 'Item.0otYDkF02RnuX8Gy';
@@ -231,6 +232,20 @@ Hooks.once('init', () => {
 
   // Ações de arma (homebrew): bloqueio sem arma equipada + botão de TR no card.
   registerAcoesArmaHooks();
+
+  // Sala de espera: jogadores só veem a própria ficha, sem editar.
+  game.settings.register(MODULE_ID, SALA_SETTING, {
+    name: 'Sala de espera dos jogadores',
+    hint: 'Enquanto ligada, jogadores não veem o mapa nem a interface; só a própria ficha, sem editar nem rolar. Também liga/desliga pelo botão de ampulheta na barra de Tokens.',
+    scope: 'world',
+    config: true,
+    type: Boolean,
+    default: false,
+    restricted: true,
+    onChange: onSalaEsperaChange
+  });
+  registerSalaEsperaSettings();
+  registerSalaEsperaHooks();
 
   // Expõe a API para uso via macro: game.modules.get('meu-modulo-rpg').api
   const mod = game.modules.get(MODULE_ID);
