@@ -6,6 +6,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ---
 
+## [0.14.3] — 2026-12-13
+### Corrigido
+- Sala de espera: aviso de "só leitura" não aparece mais duplicado (no máximo um a cada 3 s).
+
 ## [0.14.2] — 2026-12-13
 ### Alterado
 - Sala de espera: a música tenta tocar sozinha ao entrar (elemento `<audio>` próprio); se o navegador bloquear o autoplay, toca no primeiro clique/tecla e o painel mostra o aviso.

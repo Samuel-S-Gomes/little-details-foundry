@@ -22,6 +22,15 @@ const AVISO = 'Sala de espera: o Mestre está preparando a mesa. Só leitura por
 // Ações da ficha que só navegam (abas, recolher seções) e continuam livres.
 const ACOES_LIVRES = new Set(['tab', 'toggleCollapsed', 'toggleExpand', 'close', 'showArtwork']);
 
+// Uma ação costuma disparar vários pre-hooks (item + ator, etc.): um aviso só.
+let ultimoAviso = 0;
+function avisar() {
+  const agora = Date.now();
+  if (agora - ultimoAviso < 3000) return;
+  ultimoAviso = agora;
+  ui.notifications.warn(AVISO);
+}
+
 function documentoPermitido(doc) {
   if (!doc) return false;
   if (doc instanceof Actor) return doc.isOwner;
@@ -170,7 +179,7 @@ export function registerSalaEsperaHooks() {
         if (!ativa()) return;
         // Exceção: o próprio Usuário (cor, personagem, cursor) não expõe nada.
         if (tipo === 'User' && op === 'preUpdate') return;
-        ui.notifications.warn(AVISO);
+        avisar();
         return false;
       });
     }
