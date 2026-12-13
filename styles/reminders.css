@@ -342,3 +342,7 @@ body.mmr-sala-espera #interface { visibility: hidden !important; }
 #mmr-sala-espera .lista button:hover { background: rgba(217,181,106,.15); }
 #mmr-sala-espera .lista img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; border: none; }
 .mmr-so-leitura input:disabled, .mmr-so-leitura select:disabled, .mmr-so-leitura textarea:disabled { cursor: not-allowed; }
+/* Tudo o que outros módulos põem direto no <body> (HUD do Calendaria etc.) some;
+   ficam só o painel, as fichas e as dicas de mouse. */
+body.mmr-sala-espera > *:not(#mmr-sala-espera):not(.sheet):not(#tooltip):not(.locked-tooltip):not(script):not(style):not(link),
+body.mmr-sala-espera [id^="calendaria-"] { display: none !important; }

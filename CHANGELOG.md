@@ -6,6 +6,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ---
 
+## [0.14.1] — 2026-12-13
+### Corrigido
+- Sala de espera: some também o que outros módulos põem fora da interface (HUD do Calendaria etc.); só ficam o painel, as fichas e as dicas.
+
 ## [0.14.0] — 2026-12-13
 ### Adicionado
 - **Sala de espera**: botão de ampulheta na barra de Tokens (Mestre). Ligada, jogadores não veem mapa nem interface; só um painel com os próprios personagens, ficha em modo leitura (campos desativados, sem rolar, arrastar ou menu). Toda criação/edição/exclusão de documento por jogador é barrada.
