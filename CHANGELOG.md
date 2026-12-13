@@ -6,6 +6,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ---
 
+## [0.15.0] — 2026-12-13
+### Adicionado
+- Sala de espera: vídeo de fundo em loop, sem som (setting `sala-espera-video`, padrão `assets/sala-espera/fundo.mp4`), com a mensagem numa caixa escura translúcida por cima.
+
 ## [0.14.8] — 2026-12-13
 ### Corrigido
 - Sala de espera: a barra "Carregando <cena>" e o mapa não aparecem mais ao entrar (sala aplicada já no hook `setup`).

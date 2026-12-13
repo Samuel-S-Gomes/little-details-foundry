@@ -12,6 +12,7 @@ import { MODULE_ID } from './reminders.js';
 
 export const SALA_SETTING = 'sala-espera';
 export const SALA_MUSICA = 'sala-espera-musica';
+export const SALA_VIDEO = 'sala-espera-video';
 export const SALA_MUSICA_VOLUME = 'sala-espera-musica-volume';
 const SALA_PLAYLIST_ANTES = 'sala-espera-playlist-antes';
 const SALA_AMBIENTE_ANTES = 'sala-espera-ambiente-antes';
@@ -43,6 +44,17 @@ function painel() {
   if (el) return el;
   el = document.createElement('div');
   el.id = 'mmr-sala-espera';
+  // Vídeo de fundo fica fora da .caixa, que é redesenhada (não reinicia o loop).
+  const src = game.settings.get(MODULE_ID, SALA_VIDEO);
+  if (src) {
+    const v = document.createElement('video');
+    Object.assign(v, { src, muted: true, loop: true, autoplay: true, playsInline: true });
+    v.className = 'fundo';
+    el.appendChild(v);
+  }
+  const caixa = document.createElement('div');
+  caixa.className = 'caixa';
+  el.appendChild(caixa);
   document.body.appendChild(el);
   el.addEventListener('click', ev => {
     const id = ev.target.closest('[data-actor]')?.dataset.actor;
@@ -57,13 +69,12 @@ function desenharPainel() {
     ? atores.map(a => `<button type="button" data-actor="${a.id}">
         <img src="${a.prototypeToken?.texture?.src || a.img}" alt=""><span>${foundry.utils.escapeHTML(a.name)}</span></button>`).join('')
     : '<p class="vazio">Nenhum personagem seu neste mundo.</p>';
-  painel().innerHTML = `<div class="caixa">
+  painel().querySelector('.caixa').innerHTML = `
       <h1>Sala de espera</h1>
       <p>O Mestre está preparando sua sessão.</p>
       <p>Por favor, aguarde enquanto escuta um jazz suave.</p>
       <p class="aviso-som">Clique em qualquer lugar.</p>
-      <div class="lista">${lista}</div>
-    </div>`;
+      <div class="lista">${lista}</div>`;
 }
 
 // ── Música de espera ────────────────────────────────────────────────────────
@@ -239,6 +250,13 @@ export function registerSalaEsperaSettings() {
     scope: 'world', config: true, restricted: true,
     type: String, default: 'assets/sala-espera/musica-elevador.mp3', filePicker: 'audio',
     onChange: () => aplicar()
+  });
+  game.settings.register(MODULE_ID, SALA_VIDEO, {
+    name: 'Sala de espera: vídeo de fundo',
+    hint: 'Vídeo em loop, sem som, atrás da mensagem. Vazio = fundo escuro.',
+    scope: 'world', config: true, restricted: true,
+    type: String, default: 'assets/sala-espera/fundo.mp4', filePicker: 'video',
+    onChange: () => { document.getElementById('mmr-sala-espera')?.remove(); aplicar(); }
   });
   game.settings.register(MODULE_ID, SALA_MUSICA_VOLUME, {
     name: 'Sala de espera: volume da música',
